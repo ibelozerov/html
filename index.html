@@ -596,12 +596,32 @@ html.export .buddy{display:none}
   .bento .bi, .bento .bi svg { width: 25px; height: 25px; }
   .bmain { font-size: 30px; }
   .deck::after { content: ""; position: absolute; inset: auto 0 0; height: calc(68px + env(safe-area-inset-bottom)); border-top: 1px solid var(--rule); background: var(--paper); z-index: 3; pointer-events: none; }
-  .brand { left: calc(18px + env(safe-area-inset-left)); bottom: calc(18px + env(safe-area-inset-bottom)); height: 32px; }
+  .brand { left: calc(18px + env(safe-area-inset-left)); bottom: calc(21px + env(safe-area-inset-bottom)); height: 26px; }
   .nav { right: calc(18px + env(safe-area-inset-right)); bottom: calc(12px + env(safe-area-inset-bottom)); gap: 8px; }
   .nav button { width: 46px; height: 44px; font-size: 23px; }
   .nav .pos { min-width: 36px; }
   #rover-companion { display: none; }
-  .phone-rover { display: block; position: absolute; left: calc(127px + env(safe-area-inset-left)); bottom: calc(15px + env(safe-area-inset-bottom)); width: 51px; height: 49px; z-index: 4; pointer-events: none; }
+  .phone-rover {
+    display: block; position: absolute;
+    left: calc(104px + env(safe-area-inset-left));
+    right: calc(168px + env(safe-area-inset-right));
+    bottom: calc(13px + env(safe-area-inset-bottom));
+    height: 42px; z-index: 4; pointer-events: none;
+  }
+  .phone-rover svg { position: absolute; left: 0; bottom: 0; width: min(44px, 100%); height: auto; }
+  .phone-rover.is-across svg { left: 100%; transform: translateX(-100%); }
+  @media (prefers-reduced-motion: no-preference) {
+    .phone-rover svg { transition: left 620ms ease-in-out, transform 620ms ease-in-out; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .phone-rover.is-across svg { left: 0; transform: none; }
+  }
+  @media (max-width: 350px) {
+    .nav { gap: 5px; }
+    .nav .pos { min-width: 30px; }
+    .nav button { width: 44px; }
+    .phone-rover { right: calc(150px + env(safe-area-inset-right)); }
+  }
   html.export .phone-rover, html.export .deck::after { display: none; }
 }
 @media print {
@@ -650,6 +670,10 @@ html, body { height: auto; overflow: visible; }
   var prev=document.getElementById('prev'), next=document.getElementById('next');
   function show(n){
     n=Math.max(0,Math.min(N-1,n));
+    if(n!==i){
+      var rover=document.querySelector('.phone-rover');
+      if(rover) rover.classList.toggle('is-across');
+    }
     slides[i].classList.remove('on','is-on'); i=n; slides[i].classList.add('on','is-on'); slides[i].scrollTop=0;
     pos.textContent=(i+1)+' / '+N; prev.disabled=(i===0); next.disabled=(i===N-1);
   }
